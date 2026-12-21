@@ -1,5 +1,10 @@
 name: Build IPA
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   ipa:
     runs-on: macos-15-intel
@@ -18,3 +23,12 @@ jobs:
         with:
           name: Hollowmere-ipa
           path: Hollowmere.ipa
+      - run: |
+          cd hollowmere
+          find client shared -type f | sort > files.txt
+          git init -q -b web ../site
+          cp -R client shared files.txt ../site/
+          cd ../site
+          git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm publish
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} web
