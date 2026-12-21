@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Hollowmere</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 Georgia,serif;color:#f3ecdf;background:#241f35}
+canvas{width:100%;height:100%;display:block}
+#aim{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-4px;border:1px solid #fff;transform:rotate(45deg)}
+#hud{position:fixed;left:16px;bottom:16px;background:#241f35d9;padding:10px 14px;border-left:4px solid #ffa940}
+canvas,#pad{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pad{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,76px);gap:10px}
+#pad[hidden]{display:none}
+#pad button{height:60px;font:16px Georgia,serif;color:#f3ecdf;background:#241f35cc;border:2px solid #ffa940;border-radius:6px;touch-action:none}
+</style>
+<canvas></canvas><div id="aim"></div><div id="hud"></div><div id="pad" hidden><button id="dig">Break</button><button id="put">Place</button><button id="next">Block</button><button id="jump">Jump</button></div><script type="module" src="main.js"></script>

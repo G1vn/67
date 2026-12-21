@@ -1,0 +1,5 @@
+client/index.html
+client/main.js
+shared/blocks.js
+shared/mesh.js
+shared/world.js
