@@ -1,0 +1,20 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q hollowmere-ios.zip
+          cd hollowmere
+          APP=Payload/Hollowmere.app
+          mkdir -p $APP/web
+          cp -R client shared $APP/web/
+          cp ios/Info.plist $APP/
+          xcrun -sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios15.0 ios/App.swift -o $APP/Hollowmere
+          zip -qr ../Hollowmere.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hollowmere-ipa
+          path: Hollowmere.ipa
